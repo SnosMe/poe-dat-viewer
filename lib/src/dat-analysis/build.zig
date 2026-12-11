@@ -5,7 +5,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{
         .default_target = .{
             .cpu_arch = .wasm32,
-            .cpu_model = .{ .explicit = &Target.wasm.cpu.generic },
+            .cpu_model = .{ .explicit = &Target.wasm.cpu.lime1 },
             .os_tag = .freestanding,
         }
     });
