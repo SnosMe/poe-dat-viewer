@@ -30,7 +30,8 @@ const TRANSLATIONS_POE2 = [
   { name: 'Russian', path: 'Data/Balance/Russian' },
   { name: 'Spanish', path: 'Data/Balance/Spanish' },
   { name: 'Thai', path: 'Data/Balance/Thai' },
-  { name: 'Traditional Chinese', path: 'Data/Balance/Traditional Chinese' }
+  { name: 'Traditional Chinese', path: 'Data/Balance/Traditional Chinese' },
+  { name: 'Turkish', path: 'Data/Balance/Turkish' }
 ]
 
 function getValidFor (config: ExportConfig): ValidFor {
