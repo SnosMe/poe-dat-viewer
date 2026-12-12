@@ -4,6 +4,7 @@ import { FileLoader } from './bundle-loaders.js'
 import { spawn } from 'node:child_process'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
+import * as assert from 'node:assert'
 
 const SPRITE_LISTS = [{
   path: 'Art/UIImages1.txt',
@@ -36,10 +37,16 @@ export async function exportFiles (
   // export from sprites
   {
     const PARSED_LISTS: SpriteImage[][] = []
-    for (const sprite of SPRITE_LISTS) {
-      const file = await loader.getFileContents(sprite.path)
-      PARSED_LISTS.push(parseSpriteIndex(file))
+    for (const list of SPRITE_LISTS) {
+      const isReferenced = config.files.some(path => path.startsWith(list.namePrefix))
+      if (isReferenced) {
+        const file = await loader.getFileContents(list.path)
+        PARSED_LISTS.push(parseSpriteIndex(file))
+      } else {
+        PARSED_LISTS.push([])
+      }
     }
+    assert.ok(PARSED_LISTS.length === SPRITE_LISTS.length)
 
     const images = config.files
       .filter(isInsideSprite)
